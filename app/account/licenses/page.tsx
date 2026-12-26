@@ -1,12 +1,11 @@
-
 import Link from "next/link";
 import {
     ArrowLeft,
     ArrowRight,
     KeyRound,
-    Package,
     ShieldCheck,
 } from "lucide-react";
+import LicenseList from "@/components/account/licenses/page";
 
 export default function LicensesPage() {
     return (
@@ -83,33 +82,34 @@ export default function LicensesPage() {
                         </p>
                     </div>
 
-                    <div className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
-                        <div className="mb-4 flex size-14 items-center justify-center rounded-xl bg-muted">
-                            <KeyRound
-                                size={25}
-                                className="text-muted-foreground"
-                            />
-                        </div>
+                    <LicenseList
+                        empty={
+                            <div className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
+                                <div className="mb-4 flex size-14 items-center justify-center rounded-xl bg-muted">
+                                    <KeyRound size={25} className="text-muted-foreground" />
+                                </div>
 
-                        <h3 className="text-base font-semibold">
-                            No licenses available
-                        </h3>
+                                <h3 className="text-base font-semibold">
+                                    No licenses available
+                                </h3>
 
-                        <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-                            When you purchase a Silent Forest Labs product,
-                            its license information will appear here.
-                            You will be able to view its status and
-                            manage available activations.
-                        </p>
+                                <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+                                    When you purchase a Silent Forest Labs product,
+                                    its license information will appear here.
+                                    You will be able to view its status and
+                                    manage available activations.
+                                </p>
 
-                        <Link
-                            href="/account/downloads"
-                            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
-                        >
-                            View Downloads
-                            <ArrowRight size={16} />
-                        </Link>
-                    </div>
+                                <Link
+                                    href="/account/downloads"
+                                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+                                >
+                                    View Downloads
+                                    <ArrowRight size={16} />
+                                </Link>
+                            </div>
+                        }
+                    />
                 </section>
 
                 {/* License Information */}

@@ -1,4 +1,4 @@
-
+'use client'
 import Link from "next/link";
 import {
     ArrowRight,
@@ -9,6 +9,7 @@ import {
     Newspaper,
     Package,
 } from "lucide-react";
+import {authClient} from "@/lib/auth-client";
 
 const quickActions = [
     {
@@ -38,6 +39,13 @@ const quickActions = [
 ];
 
 export default function DashboardPage() {
+
+    const {data:session, isPending:loading} = authClient.useSession();
+    const username = session?.user?.name;
+
+
+
+
     return (
         <main className="min-h-screen bg-background text-foreground">
             <div className="mx-auto max-w-7xl space-y-8 p-5 sm:p-8">
@@ -67,7 +75,7 @@ export default function DashboardPage() {
                         </span>
 
                         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                            Welcome to Silent Forest Labs.
+                            Welcome to Silent Forest Labs {username}
                         </h2>
 
                         <p className="text-sm leading-6 text-muted-foreground sm:text-base">
@@ -173,7 +181,7 @@ export default function DashboardPage() {
                             </div>
 
                             <p className="text-sm font-medium">
-                                You're all caught up
+                                You&#39;re all caught up
                             </p>
 
                             <p className="mt-1 max-w-xs text-xs text-muted-foreground">
