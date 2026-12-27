@@ -15,7 +15,11 @@ export default function BuyButton({ product, label }: { product: string; label: 
                 credentials: "include",
             });
             if (!res.ok) {
-                throw new Error(res.status === 401 ? "Please sign in first" : "Checkout is unavailable");
+                const messages: Record<number, string> = {
+                    401: "Please sign in first",
+                    409: "You already own this product",
+                };
+                throw new Error(messages[res.status] ?? "Checkout is unavailable");
             }
             const { url } = await res.json();
             window.location.assign(url);
