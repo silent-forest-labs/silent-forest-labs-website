@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Gamepad2, Layers3, ShoppingCart, Sparkles } from "lucide-react";
 
+import BuyButton from "@/components/checkout/BuyButton";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton, PageHero, PageSection, SectionHeading } from "@/components/site/PagePrimitives";
 
@@ -13,7 +14,7 @@ const kits = [
     icon: Layers3,
   },
   {
-    name: "AxiomCoreV2",
+    name: "AxiomEngineV3",
     label: "NEXT GENERATION MMO KIT",
     description: "The next evolution of AxiomCore, shaped around a newer foundation for MMO development workflows.",
     details: ["AxiomCore evolution", "Modern project foundation", "Designed to grow with your game"],
@@ -47,9 +48,13 @@ export default function GameKitsPage() {
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">Marketplace links will be available when the listings are live.</p>
               </> : <>
-                <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Direct commercial license</p><p className="text-lg font-semibold text-foreground">$2,000 USD</p></div>
-                <Link href="/checkout/axiomcore-v2" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90">Buy AxiomCoreV2<ShoppingCart className="size-4" /></Link>
-                <a href="mailto:hello@silentforestlabs.com?subject=AxiomCoreV2%20studio%20license" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Request a studio license<ArrowUpRight className="size-4" /></a>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Direct commercial license</p><p className="text-lg font-semibold text-foreground">$2,000 USD</p></div>
+                <BuyButton
+                  product="axiom_engine_v3"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90 disabled:opacity-60"
+                  label={<>Buy AxiomEngineV3<ShoppingCart className="size-4" /></>}
+                />
+                <a href="mailto:hello@silentforestlabs.com?subject=AxiomEngineV3%20studio%20license" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Request a studio license<ArrowUpRight className="size-4" /></a>
               </>}
             </div>
           </div>
@@ -69,7 +74,7 @@ export default function GameKitsPage() {
           Find the right starting point for your world.
           </h2>
           <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-          Contact the studio for release availability, documentation, and help choosing between AxiomCore and AxiomCoreV2.
+          Contact the studio for release availability, documentation, and help choosing between AxiomCore and AxiomEngineV3.
         </p>
       </div><LinkButton href="/contact-us" secondary>Talk to the team</LinkButton></div>
     </PageSection>
