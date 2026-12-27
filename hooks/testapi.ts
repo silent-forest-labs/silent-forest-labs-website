@@ -1,5 +1,7 @@
 
-import type { ProfileFormData } from "@/types/Profile/profileFormatData";
+import {ProfileFormData} from "@/types/Profile/profileFormatData";
+import {testFormData} from "@/types/Profile/testData";
+import {LicenseFormData} from "@/types/Profile/licenseFormData";
 
 const API_URL = "/api/backend";
 
@@ -77,11 +79,19 @@ export async function changeEmail(
 
 export async function testAPIRequest() {
     const res = await fetch(`${API_URL}/test`, {
+        method: "GET",
         credentials: "include",
         cache: "no-store",
     });
 
     if (res.status === 404) return null;
 
-    return handleResponse(res);
+    return handleResponse<testFormData>(res);
+}
+export async function getLicenses() {
+    const res = await fetch(`${API_URL}/licenses`,{
+        credentials: "include",
+        cache: "no-store",
+    });
+    return handleResponse<LicenseFormData[]>(res);
 }

@@ -8,6 +8,7 @@ import {
     Package,
     RefreshCw,
 } from "lucide-react";
+import DownloadList from "@/components/account/DownloadList";
 
 export default function DownloadsPage() {
     return (
@@ -100,33 +101,37 @@ export default function DownloadsPage() {
                         </p>
                     </div>
 
-                    <div className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
-                        <div className="mb-4 flex size-14 items-center justify-center rounded-xl bg-muted">
-                            <ArrowDownToLine
-                                size={25}
-                                className="text-muted-foreground"
-                            />
-                        </div>
+                    <DownloadList
+                        empty={
+                            <div className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
+                                <div className="mb-4 flex size-14 items-center justify-center rounded-xl bg-muted">
+                                    <ArrowDownToLine
+                                        size={25}
+                                        className="text-muted-foreground"
+                                    />
+                                </div>
 
-                        <h3 className="text-base font-semibold">
-                            No downloads available
-                        </h3>
+                                <h3 className="text-base font-semibold">
+                                    No downloads available
+                                </h3>
 
-                        <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-                            Your purchased products and their available
-                            downloads will appear here. Once a product
-                            purchase is associated with your account,
-                            you'll be able to access its files and updates.
-                        </p>
+                                <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+                                    Your purchased products and their available
+                                    downloads will appear here. Once a product
+                                    purchase is associated with your account,
+                                    you&apos;ll be able to access its files and updates.
+                                </p>
 
-                        <Link
-                            href="/account/licenses"
-                            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
-                        >
-                            View My Licenses
-                            <ArrowRight size={16} />
-                        </Link>
-                    </div>
+                                <Link
+                                    href="/account/licenses"
+                                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+                                >
+                                    View My Licenses
+                                    <ArrowRight size={16} />
+                                </Link>
+                            </div>
+                        }
+                    />
                 </section>
 
                 {/* Download Information */}
