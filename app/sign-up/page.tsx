@@ -48,6 +48,7 @@ function SignUpForm() {
     const [showPassword, setShowPassword] = useState(false);
 
     const [error, setError] = useState("");
+    const [emailError, setEmailError] = useState("");
     const [loading, setLoading] = useState(false);
     const [turnstileToken, setTurnstileToken] = useState("");
     const turnstileRef = React.useRef<TurnstileWidgetHandle>(null);
@@ -130,6 +131,7 @@ function SignUpForm() {
         }
 
         setError("");
+        setEmailError("");
         setResendMessage("");
         setLoading(true);
 
@@ -150,6 +152,11 @@ function SignUpForm() {
                 });
 
             if (signUpError) {
+                if (signUpError.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
+                    setEmailError("That email is already taken.");
+                    return;
+                }
+
                 setError(
                     signUpError.message ?? "Unable to create your account."
                 );
@@ -470,16 +477,35 @@ function SignUpForm() {
                                         type="email"
                                         placeholder="you@example.com"
                                         value={email}
-                                        onChange={(e) =>
-                                            setEmail(e.target.value)
-                                        }
+                                        onChange={(e) => {
+                                            setEmail(e.target.value);
+                                            setEmailError("");
+                                        }}
                                         disabled={loading}
                                         required
-                                        className="pl-10 bg-muted/50 border-2 focus:border-primary"
+                                        aria-invalid={Boolean(emailError)}
+                                        aria-describedby={emailError ? "email-error" : undefined}
+                                        className={`pl-10 bg-muted/50 border-2 ${emailError ? "border-destructive" : "focus:border-primary"}`}
                                     />
 
                                     <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                 </div>
+
+                                {emailError && (
+                                    <p
+                                        id="email-error"
+                                        role="alert"
+                                        className="text-sm text-destructive"
+                                    >
+                                        {emailError}{" "}
+                                        <Link
+                                            href={ROUTE_PATHS.AUTH.SIGN_IN}
+                                            className="underline font-semibold"
+                                        >
+                                            Sign in instead
+                                        </Link>
+                                    </p>
+                                )}
                             </div>
 
                             <div className="space-y-2">
