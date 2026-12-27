@@ -9,7 +9,7 @@ export default function TestProductCheckoutPage() {
                 <p className="text-sm text-muted-foreground">
                     Sandbox purchase for testing. No real money is charged.
                 </p>
-                <BuyButton label="Buy test_product" />
+                <BuyButton product="test_product" label="Buy test_product" />
             </div>
         </main>
     );
