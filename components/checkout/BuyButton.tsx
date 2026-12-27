@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function BuyButton({ label }: { label: string }) {
+export default function BuyButton({ product, label }: { product: string; label: string }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -10,7 +10,7 @@ export default function BuyButton({ label }: { label: string }) {
         setBusy(true);
         setError(null);
         try {
-            const res = await fetch("/api/backend/checkout", {
+            const res = await fetch(`/api/backend/checkout/${encodeURIComponent(product)}`, {
                 method: "POST",
                 credentials: "include",
             });
